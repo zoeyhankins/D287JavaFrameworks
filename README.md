@@ -7,7 +7,8 @@
 •  Clone the project to the IDE.
 
 •  Commit with a message and push when you complete each of the tasks listed below (e.g., parts C to J).
-- **DONE**
+
+`**DONE**`
 
 _Note: You may commit and push whenever you want to back up your changes, even if a task is not complete._
 
@@ -19,10 +20,18 @@ _Note: Wait until you have completed all the following prompts before you create
 
 
 **B.  Create a README file that includes notes describing where in the code to find the changes you made for each of parts C to J. Each note should include the prompt, file name, line number, and change.**
-- **DONE**
+
+`**DONE**`
 
 **C.  Customize the HTML user interface for your customer’s application. The user interface should include the shop name, the product names, and the names of the parts.**
 
+`**DONE**`
+
+`Changes to mainscreen.html`
+
+`Line 14    <title>Mechanical Keyboard Shop</title>`
+
+`Line 19    <h1>Zoeys Mechanical Keyboard Shop</h1>`
 
 _Note: Do not remove any elements that were included in the screen. You may add any additional elements you would like or any images, colors, and styles, although it is not required._
 
