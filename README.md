@@ -30,7 +30,7 @@ _Note: Wait until you have completed all the following prompts before you create
         Changes to mainscreen.html
 
         Line 14    <title>Mechanical Keyboard Shop</title>
-        Line 19    <h1>Zoeys Mechanical Keyboard Shop</h1>`
+        Line 19    <h1>Zoeys Mechanical Keyboard Shop</h1>
 
 _Note: Do not remove any elements that were included in the screen. You may add any additional elements you would like or any images, colors, and styles, although it is not required._
 
@@ -68,7 +68,7 @@ _Note: Do not remove any elements that were included in the screen. You may add 
             @RequestMapping("/about")
             public String about() {
                 return "about";
-            }`
+            }
 
 
 **E.  Add a sample inventory appropriate for your chosen store to the application. You should have five parts and five products in your sample inventory and should not overwrite existing data in the database.**
@@ -88,7 +88,6 @@ _Note: Make sure the sample inventory is added only when both the part and produ
 * Add to the InhousePartForm and OutsourcedPartForm forms additional text inputs for the inventory so the user can set the maximum and minimum values.
 * Rename the file the persistent storage is saved to.
 * Modify the code to enforce that the inventory is between or at the minimum and maximum value.
-* 
 
 **H.  Add validation for between or at the maximum and minimum fields. The validation must include the following:**
 * Display error messages for low inventory when adding and updating parts if the inventory is less than the minimum number of parts.
