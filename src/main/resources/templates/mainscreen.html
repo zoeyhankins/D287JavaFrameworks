@@ -18,6 +18,9 @@
 <div class="container">
     <h1>Zoeys Mechanical Keyboard Shop</h1>
     <hr>
+    <!-- about page -->
+    <a th:href="@{about}">About</a>
+    <hr>
     <h2>Parts</h2>
     <form th:action="@{/mainscreen}">
         Filter: <input type="text" name="partkeyword" id="partkeyword" size="50" th:value="${partkeyword}" required />

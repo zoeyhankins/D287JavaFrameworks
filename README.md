@@ -27,20 +27,51 @@ _Note: Wait until you have completed all the following prompts before you create
 
 `**DONE**`
 
-`Changes to mainscreen.html`
+        Changes to mainscreen.html
 
-`Line 14    <title>Mechanical Keyboard Shop</title>`
-
-`Line 19    <h1>Zoeys Mechanical Keyboard Shop</h1>`
+        Line 14    <title>Mechanical Keyboard Shop</title>
+        Line 19    <h1>Zoeys Mechanical Keyboard Shop</h1>`
 
 _Note: Do not remove any elements that were included in the screen. You may add any additional elements you would like or any images, colors, and styles, although it is not required._
 
 
 **D.  Add an “About” page to the application to describe your chosen customer’s company to web viewers and include navigation to and from the “About” page and the main screen.**
 
+        1. Creating new page 'about.html'
+
+            <!DOCTYPE html>
+            <html lang="en">
+            <head>
+                <meta charset="UTF-8">
+                <title>About</title>
+            </head>
+            <body>
+            <h1>About Zoeys Mechanical Shop</h1>
+            <p>This shop is dedicated to bringing you mechanical keyboards that fit all of your needs!</p>
+
+            <a href="http://localhost:8080/">Main Screen</a>
+            </body>
+            </html>
+
+        2. Changes to 'mainscreen.html'
+
+            *Line 21 
+
+            <!-- about page  -->
+            <a th:href="@{about}">About</a>
+
+        3. Insert into 'MainScreenControllerr.java'
+
+            *Line 56-60
+
+            // about.html page
+            @RequestMapping("/about")
+            public String about() {
+                return "about";
+            }`
+
 
 **E.  Add a sample inventory appropriate for your chosen store to the application. You should have five parts and five products in your sample inventory and should not overwrite existing data in the database.**
-
 
 _Note: Make sure the sample inventory is added only when both the part and product lists are empty. When adding the sample inventory appropriate for the store, the inventory is stored in a set so duplicate items cannot be added to your products. When duplicate items are added, make a “multi-pack” part._
 
