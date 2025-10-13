@@ -25,8 +25,6 @@ _Note: Wait until you have completed all the following prompts before you create
 
 **C.  Customize the HTML user interface for your customer’s application. The user interface should include the shop name, the product names, and the names of the parts.**
 
-`**DONE**`
-
         Changes to mainscreen.html
 
         Line 14    <title>Mechanical Keyboard Shop</title>
@@ -157,7 +155,7 @@ _Note: Make sure the sample inventory is added only when both the part and produ
             <title>Purchase Error</title>
         </head>
         <body>
-        <h1>There was en error in your purchase! Check the inventory stock.</h1>
+        <h1>There was an error in your purchase! Check the inventory stock.</h1>
         
         <a th:href="@{/mainscreen}">Main Screen</a>
         </body>
