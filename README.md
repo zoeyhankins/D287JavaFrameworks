@@ -75,54 +75,54 @@ _Note: Make sure the sample inventory is added only when both the part and produ
 
         1. Inserting into `BootStrapData.java`
         
-        *Lines 77-122
-
-        if(partRepository.count()==0){
-            InhousePart printCircuitBoard=new InhousePart();
-            printCircuitBoard.setName("Print Circuit Board");
-            printCircuitBoard.setPrice(14.99);
-            printCircuitBoard.setInv(10);
-
-            InhousePart keys=new InhousePart();
-            keys.setName("Key Caps");
-            keys.setPrice(19.99);
-            keys.setInv(10);
-
-            InhousePart keySwitch=new InhousePart();
-            keySwitch.setName("Key Switches");
-            keySwitch.setPrice(19.99);
-            keySwitch.setInv(10);
-
-            InhousePart softwareCable=new InhousePart();
-            softwareCable.setName("Keyboard Cable");
-            softwareCable.setPrice(34.99);
-            softwareCable.setInv(10);
-
-            InhousePart frame=new InhousePart();
-            frame.setName("Keyboard Frame");
-            frame.setPrice(39.99);
-            frame.setInv(10);
-
-            partRepository.save(printCircuitBoard);
-            partRepository.save(keys);
-            partRepository.save(keySwitch);
-            partRepository.save(softwareCable);
-            partRepository.save(frame);
-        }
-
-        if(productRepository.count()==0) {
-            Product keyboard1=new Product("Regular Mechanical Keyboard", 99.99, 20);
-            Product keyboard2=new Product("All Pink Keyboard", 199.99, 20);
-            Product keyboard3=new Product("Red Wings Themed Keyboard", 299.99, 20);
-            Product keyboard4=new Product("Advanced Keyboard", 399.99, 20);
-            Product keyboard5=new Product("Extremely Advanced Bluetooth Smart Keyboard", 499.99, 20);
-
-            productRepository.save(keyboard1);
-            productRepository.save(keyboard2);
-            productRepository.save(keyboard3);
-            productRepository.save(keyboard4);
-            productRepository.save(keyboard5);
-        }
+            *Lines 77-122
+    
+            if(partRepository.count()==0){
+                InhousePart printCircuitBoard=new InhousePart();
+                printCircuitBoard.setName("Print Circuit Board");
+                printCircuitBoard.setPrice(14.99);
+                printCircuitBoard.setInv(10);
+    
+                InhousePart keys=new InhousePart();
+                keys.setName("Key Caps");
+                keys.setPrice(19.99);
+                keys.setInv(10);
+    
+                InhousePart keySwitch=new InhousePart();
+                keySwitch.setName("Key Switches");
+                keySwitch.setPrice(19.99);
+                keySwitch.setInv(10);
+    
+                InhousePart softwareCable=new InhousePart();
+                softwareCable.setName("Keyboard Cable");
+                softwareCable.setPrice(34.99);
+                softwareCable.setInv(10);
+    
+                InhousePart frame=new InhousePart();
+                frame.setName("Keyboard Frame");
+                frame.setPrice(39.99);
+                frame.setInv(10);
+    
+                partRepository.save(printCircuitBoard);
+                partRepository.save(keys);
+                partRepository.save(keySwitch);
+                partRepository.save(softwareCable);
+                partRepository.save(frame);
+            }
+    
+            if(productRepository.count()==0) {
+                Product keyboard1=new Product("Regular Mechanical Keyboard", 99.99, 20);
+                Product keyboard2=new Product("All Pink Keyboard", 199.99, 20);
+                Product keyboard3=new Product("Red Wings Themed Keyboard", 299.99, 20);
+                Product keyboard4=new Product("Advanced Keyboard", 399.99, 20);
+                Product keyboard5=new Product("Extremely Advanced Bluetooth Smart Keyboard", 499.99, 20);
+    
+                productRepository.save(keyboard1);
+                productRepository.save(keyboard2);
+                productRepository.save(keyboard3);
+                productRepository.save(keyboard4);
+                productRepository.save(keyboard5);
+            }
 
 **F.  Add a “Buy Now” button to your product list. Your “Buy Now” button must meet each of the following parameters:**
 * The “Buy Now” button must be next to the buttons that update and delete products.
@@ -132,74 +132,74 @@ _Note: Make sure the sample inventory is added only when both the part and produ
 
         1. `Create purchaseconfirmation.html`
             
-        <!DOCTYPE html>
-        <html lang="en">
-        <head>
-            <meta charset="UTF-8">
-            <title>Purchase Confirmation</title>
-        </head>
-        <body>
-        <h1>Your product has been successfully purchased</h1>
-    
-        <a th:href="@{/mainscreen}">Main Screen</a>
-        </body>
-        </html>
-    
+            <!DOCTYPE html>
+            <html lang="en">
+            <head>
+                <meta charset="UTF-8">
+                <title>Purchase Confirmation</title>
+            </head>
+            <body>
+            <h1>Your product has been successfully purchased</h1>
+        
+            <a th:href="@{/mainscreen}">Main Screen</a>
+            </body>
+            </html>
+        
     
         2. Create `purchaseerror.hmtl`
     
-        <!DOCTYPE html>
-        <html lang="en">
-        <head>
-            <meta charset="UTF-8">
-            <title>Purchase Error</title>
-        </head>
-        <body>
-        <h1>There was an error in your purchase! Check the inventory stock.</h1>
+            <!DOCTYPE html>
+            <html lang="en">
+            <head>
+                <meta charset="UTF-8">
+                <title>Purchase Error</title>
+            </head>
+            <body>
+            <h1>There was an error in your purchase! Check the inventory stock.</h1>
+            
+            <a th:href="@{/mainscreen}">Main Screen</a>
+            </body>
+            </html>
         
-        <a th:href="@{/mainscreen}">Main Screen</a>
-        </body>
-        </html>
-    
     
         3. Changes to `mainscreen.hmtl`
         
-        *Lines 88-89
-    
-        <a th:href="@{/buyproduct(productID=${tempProduct.id})}" class="btn btn-primary btn-sm mb-3"
-        onclick="if(!(confirm('Are you sure you want to purchase this product?')))return false">Buy</a>
-    
+            *Lines 88-89
+        
+            <a th:href="@{/buyproduct(productID=${tempProduct.id})}" class="btn btn-primary btn-sm mb-3"
+            onclick="if(!(confirm('Are you sure you want to purchase this product?')))return false">Buy</a>
+        
         
         4. Changes to `product.java`
     
-        *Lines 107-115
-    
-        public boolean buyProduct() {
-            if (this.inv >= 1 ) {
-                this.inv--;
-                return true;
-            } else {
-                return false;
+            *Lines 107-115
+        
+            public boolean buyProduct() {
+                if (this.inv >= 1 ) {
+                    this.inv--;
+                    return true;
+                } else {
+                    return false;
+                }
             }
-        }
     
     
         5. Insert into `AddProductController.java`
         
-        *Lines 176-188
-    
-        @GetMapping("/buyproduct")
-        public String buyProduct(@RequestParam("productID") int theId, Model theModel ) {
-            ProductService productService = context.getBean(ProductServiceImpl.class);
-            Product product2 = productService.findById(theId);
-            boolean purchaseConfirmation = product2.buyProduct();
-    
-            if (purchaseConfirmation) {
-                productService.save(product2);
-                return "purchaseconfirmation";
-            }
-                return "purchaseerror";
-            }
+            *Lines 176-188
+        
+            @GetMapping("/buyproduct")
+            public String buyProduct(@RequestParam("productID") int theId, Model theModel ) {
+                ProductService productService = context.getBean(ProductServiceImpl.class);
+                Product product2 = productService.findById(theId);
+                boolean purchaseConfirmation = product2.buyProduct();
+        
+                if (purchaseConfirmation) {
+                    productService.save(product2);
+                    return "purchaseconfirmation";
+                }
+                    return "purchaseerror";
+                }
 
 **G.  Modify the parts to track maximum and minimum inventory by doing the following:**
 * Add additional fields to the part entity for maximum and minimum inventory.
