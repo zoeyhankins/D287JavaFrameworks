@@ -1,5 +1,6 @@
 package com.example.demo.bootstrap;
 
+import com.example.demo.domain.InhousePart;
 import com.example.demo.domain.OutsourcedPart;
 import com.example.demo.domain.Part;
 import com.example.demo.domain.Product;
@@ -73,5 +74,51 @@ public class BootStrapData implements CommandLineRunner {
         System.out.println("Number of Parts"+partRepository.count());
         System.out.println(partRepository.findAll());
 
+        if(partRepository.count()==0){
+            InhousePart printCircuitBoard=new InhousePart();
+            printCircuitBoard.setName("Print Circuit Board");
+            printCircuitBoard.setPrice(14.99);
+            printCircuitBoard.setInv(10);
+
+            InhousePart keys=new InhousePart();
+            keys.setName("Key Caps");
+            keys.setPrice(19.99);
+            keys.setInv(10);
+
+            InhousePart keySwitch=new InhousePart();
+            keySwitch.setName("Key Switches");
+            keySwitch.setPrice(19.99);
+            keySwitch.setInv(10);
+
+            InhousePart softwareCable=new InhousePart();
+            softwareCable.setName("Keyboard Cable");
+            softwareCable.setPrice(34.99);
+            softwareCable.setInv(10);
+
+            InhousePart frame=new InhousePart();
+            frame.setName("Keyboard Frame");
+            frame.setPrice(39.99);
+            frame.setInv(10);
+
+            partRepository.save(printCircuitBoard);
+            partRepository.save(keys);
+            partRepository.save(keySwitch);
+            partRepository.save(softwareCable);
+            partRepository.save(frame);
+        }
+
+        if(productRepository.count()==0) {
+            Product keyboard1=new Product("Regular Mechanical Keyboard", 99.99, 20);
+            Product keyboard2=new Product("All Pink Keyboard", 199.99, 20);
+            Product keyboard3=new Product("Red Wings Themed Keyboard", 299.99, 20);
+            Product keyboard4=new Product("Advanced Keyboard", 399.99, 20);
+            Product keyboard5=new Product("Extremely Advanced Bluetooth Smart Keyboard", 499.99, 20);
+
+            productRepository.save(keyboard1);
+            productRepository.save(keyboard2);
+            productRepository.save(keyboard3);
+            productRepository.save(keyboard4);
+            productRepository.save(keyboard5);
+        }
     }
 }

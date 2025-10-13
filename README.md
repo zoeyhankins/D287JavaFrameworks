@@ -75,6 +75,56 @@ _Note: Do not remove any elements that were included in the screen. You may add 
 
 _Note: Make sure the sample inventory is added only when both the part and product lists are empty. When adding the sample inventory appropriate for the store, the inventory is stored in a set so duplicate items cannot be added to your products. When duplicate items are added, make a “multi-pack” part._
 
+        1. Inserting into `BootStrapData.java`
+        
+        *Lines 77-122
+
+        if(partRepository.count()==0){
+            InhousePart printCircuitBoard=new InhousePart();
+            printCircuitBoard.setName("Print Circuit Board");
+            printCircuitBoard.setPrice(14.99);
+            printCircuitBoard.setInv(10);
+
+            InhousePart keys=new InhousePart();
+            keys.setName("Key Caps");
+            keys.setPrice(19.99);
+            keys.setInv(10);
+
+            InhousePart keySwitch=new InhousePart();
+            keySwitch.setName("Key Switches");
+            keySwitch.setPrice(19.99);
+            keySwitch.setInv(10);
+
+            InhousePart softwareCable=new InhousePart();
+            softwareCable.setName("Keyboard Cable");
+            softwareCable.setPrice(34.99);
+            softwareCable.setInv(10);
+
+            InhousePart frame=new InhousePart();
+            frame.setName("Keyboard Frame");
+            frame.setPrice(39.99);
+            frame.setInv(10);
+
+            partRepository.save(printCircuitBoard);
+            partRepository.save(keys);
+            partRepository.save(keySwitch);
+            partRepository.save(softwareCable);
+            partRepository.save(frame);
+        }
+
+        if(productRepository.count()==0) {
+            Product keyboard1=new Product("Regular Mechanical Keyboard", 99.99, 20);
+            Product keyboard2=new Product("All Pink Keyboard", 199.99, 20);
+            Product keyboard3=new Product("Red Wings Themed Keyboard", 299.99, 20);
+            Product keyboard4=new Product("Advanced Keyboard", 399.99, 20);
+            Product keyboard5=new Product("Extremely Advanced Bluetooth Smart Keyboard", 499.99, 20);
+
+            productRepository.save(keyboard1);
+            productRepository.save(keyboard2);
+            productRepository.save(keyboard3);
+            productRepository.save(keyboard4);
+            productRepository.save(keyboard5);
+        }
 
 **F.  Add a “Buy Now” button to your product list. Your “Buy Now” button must meet each of the following parameters:**
 * The “Buy Now” button must be next to the buttons that update and delete products.
