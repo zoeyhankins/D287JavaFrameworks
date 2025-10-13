@@ -49,7 +49,7 @@ _Note: Do not remove any elements that were included in the screen. You may add 
             <h1>About Zoeys Mechanical Shop</h1>
             <p>This shop is dedicated to bringing you mechanical keyboards that fit all of your needs!</p>
 
-            <a href="http://localhost:8080/">Main Screen</a>
+            <a th:href="@{/mainscreen}">Main Screen</a>
             </body>
             </html>
 
@@ -131,6 +131,77 @@ _Note: Make sure the sample inventory is added only when both the part and produ
 * The button should decrement the inventory of that product by one. It should not affect the inventory of any of the associated parts.
 * Display a message that indicates the success or failure of a purchase.
 
+
+    1. `Create purchaseconfirmation.html`
+        
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <title>Purchase Confirmation</title>
+    </head>
+    <body>
+    <h1>Your product has been successfully purchased</h1>
+
+    <a th:href="@{/mainscreen}">Main Screen</a>
+    </body>
+    </html>
+
+
+    2. Create `purchaseerror.hmtl`
+
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <title>Purchase Error</title>
+    </head>
+    <body>
+    <h1>There was en error in your purchase! Check the inventory stock.</h1>
+    
+    <a th:href="@{/mainscreen}">Main Screen</a>
+    </body>
+    </html>
+
+
+    3. Changes to `mainscreen.hmtl`
+    
+    *Lines 88-89
+
+    <a th:href="@{/buyproduct(productID=${tempProduct.id})}" class="btn btn-primary btn-sm mb-3"
+    onclick="if(!(confirm('Are you sure you want to purchase this product?')))return false">Buy</a>
+
+    
+    4. Changes to `product.java`
+
+    *Lines 107-115
+
+    public boolean buyProduct() {
+        if (this.inv >= 1 ) {
+            this.inv--;
+            return true;
+        } else {
+            return false;
+        }
+    }
+
+
+    5. Insert into `AddProductController.java`
+    
+    *Lines 176-188
+
+    @GetMapping("/buyproduct")
+    public String buyProduct(@RequestParam("productID") int theId, Model theModel ) {
+        ProductService productService = context.getBean(ProductServiceImpl.class);
+        Product product2 = productService.findById(theId);
+        boolean purchaseConfirmation = product2.buyProduct();
+
+        if (purchaseConfirmation) {
+            productService.save(product2);
+            return "purchaseconfirmation";
+        }
+            return "purchaseerror";
+        }
 
 **G.  Modify the parts to track maximum and minimum inventory by doing the following:**
 * Add additional fields to the part entity for maximum and minimum inventory.
