@@ -203,10 +203,89 @@ _Note: Make sure the sample inventory is added only when both the part and produ
 
 **G.  Modify the parts to track maximum and minimum inventory by doing the following:**
 * Add additional fields to the part entity for maximum and minimum inventory.
+        
+        1. Changes to 'mainscreen.html'
+        
+            *Lines 42 & 43
+
+            <th>Maximum</th>
+            <th>Minimum</th>
+
+            *Lines 55 & 56
+
+            <td th:text="${tempPart.maximum}">1</td>
+            <td th:text="${tempPart.minimum}">1</td>
+
 * Modify the sample inventory to include the maximum and minimum fields.
+
+      2. Changes to `Part.java`
+    
+          *Lines 37-39
+
+          @Min (value = 0, message = "Minimum inventory must be > 0")
+          int maximum;
+          int minimum;           
+        
+          *Lines 110-115
+
+          public void setMaximum(int maximum) { this.maximum = maximum; }
+          public int getMaximum() { return this.maximum; }
+                        
+          public void setMinimum(int minimum) { this.minimum = minimum; }
+          public int getMinimum() { return this.minimum; }
+
+      3. Insert into `InhousePart.java` & `OutsourcedPart.java`
+            
+          *Lines 18 & 19
+
+          this.maximum = 100;
+          this.minimum = 0;
+
 * Add to the InhousePartForm and OutsourcedPartForm forms additional text inputs for the inventory so the user can set the maximum and minimum values.
+
+        4. Insert into `InhousePartForm.html`
+        
+        *Lines 24-29 for `Inhouse` & Lines 25-30 for `Outsourced`
+
+        <p><input type="text" th:field="*{minimum}" placeholder="Minimum" class="form-control mb-4 col-4"/></p>
+        <p th:if="${#fields.hasErrors('inv')}" th:errors="*{inv}">Inventory Error</p>
+                
+        <p><input type="text" th:field="*{maximum}" placeholder="Maximum" class="form-control mb-4 col-4"/></p>
+        <p th:if="${#fields.hasErrors('inv')}" th:errors="*{inv}">Inventory Error</p>
+
 * Rename the file the persistent storage is saved to.
+
+        5. Changes to `application.properties`
+
+        *Line 6
+
+        From
+          spring.datasource.url=jdbc:h2:file:~/spring-boot-h2-db102
+        To
+          spring.datasource.url=jdbc:h2:file:~/src/main/resources/spring-boot-h2-db102
+
 * Modify the code to enforce that the inventory is between or at the minimum and maximum value.
+
+      1. Insert into `Part.java`
+
+      *Lines 110-116
+
+      public void validateLimits() {
+          if (this.inv < this.minimum) {
+              this.inv = this.minimum;
+          } else if (this.inv > this.maximum ) {
+              this.inv = this.maximum;
+          }
+      }
+
+      2. Insert into `InHousePartServiceImpl.java` & `OutsourcedPartServiceImpl.java`
+
+      *Line 55 `InHouse` & Line 53 `Outsourced`
+        
+      save() {
+          ...
+          thePart.validateLimits();
+      }
 
 **H.  Add validation for between or at the maximum and minimum fields. The validation must include the following:**
 * Display error messages for low inventory when adding and updating parts if the inventory is less than the minimum number of parts.

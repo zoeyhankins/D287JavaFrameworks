@@ -34,6 +34,10 @@ public abstract class Part implements Serializable {
             inverseJoinColumns=@JoinColumn(name="product_id"))
     Set<Product> products= new HashSet<>();
 
+    @Min (value = 0, message = "Minimum inventory must be > 0")
+    int maximum;
+    int minimum;
+
     public Part() {
     }
 
@@ -102,6 +106,20 @@ public abstract class Part implements Serializable {
 
         return id == part.id;
     }
+
+    public void validateLimits() {
+        if (this.inv < this.minimum) {
+            this.inv = this.minimum;
+        } else if (this.inv > this.maximum ) {
+            this.inv = this.maximum;
+        }
+    }
+
+    public void setMaximum(int maximum) { this.maximum = maximum; }
+    public int getMaximum() { return this.maximum; }
+
+    public void setMinimum(int minimum) { this.minimum = minimum; }
+    public int getMinimum() { return this.minimum; }
 
     @Override
     public int hashCode() {

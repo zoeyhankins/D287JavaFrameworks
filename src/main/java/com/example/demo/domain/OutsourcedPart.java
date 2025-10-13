@@ -15,6 +15,8 @@ public class OutsourcedPart extends Part{
 String companyName;
 
     public OutsourcedPart() {
+        this.maximum = 100;
+        this.minimum = 0;
     }
 
     public String getCompanyName() {
