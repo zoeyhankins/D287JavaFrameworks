@@ -1,6 +1,8 @@
 package com.example.demo.domain;
 
 import com.example.demo.validators.ValidDeletePart;
+import com.example.demo.validators.ValidPartInventory;
+import com.example.demo.validators.ValidPartInventoryMinimum;
 
 import javax.persistence.*;
 import javax.validation.constraints.Min;
