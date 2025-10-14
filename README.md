@@ -288,9 +288,135 @@ _Note: Make sure the sample inventory is added only when both the part and produ
       }
 
 **H.  Add validation for between or at the maximum and minimum fields. The validation must include the following:**
+
+        1. Insert into `Part.java`
+            
+        *Line 22-24
+
+        @ValidPartInventory
+        @ValidPartInventoryMinimum
+
 * Display error messages for low inventory when adding and updating parts if the inventory is less than the minimum number of parts.
+
+        1. Create `PartInventoryMinValidator.java`
+ 
+        package com.example.demo.validators;
+
+        import com.example.demo.domain.Part;
+        import org.springframework.beans.factory.annotation.Autowired;
+        import org.springframework.context.ApplicationContext;
+        
+        import javax.validation.ConstraintValidator;
+        import javax.validation.ConstraintValidatorContext;
+        
+        public class PartInventoryMinimumValidator implements ConstraintValidator < ValidPartInventoryMinimum, Part > {
+            @Autowired
+            private ApplicationContext context;
+        
+            public static  ApplicationContext myContext;
+        
+            @Override
+            public void initialize(ValidPartInventoryMinimum constraintAnnotation) {
+                ConstraintValidator.super.initialize(constraintAnnotation);
+            }
+        
+            @Override
+            public boolean isValid(Part part, ConstraintValidatorContext constraintValidatorContext) {
+                return part.getInv() > part.getMinimum();
+            }
+        }
+
+
+        2. Create `ValidPartInventoryMinimum.java`
+        
+        package com.example.demo.validators;
+
+        import javax.validation.Constraint;
+        import javax.validation.Payload;
+        import java.lang.annotation.ElementType;
+        import java.lang.annotation.Retention;
+        import java.lang.annotation.RetentionPolicy;
+        import java.lang.annotation.Target;
+        
+        @Constraint(validatedBy = {PartInventoryMinimumValidator.class})
+        @Target({ElementType.TYPE})
+        @Retention(RetentionPolicy.RUNTIME)
+        public @interface ValidPartInventoryMinimum {
+        String message() default "Inventory cannot be lower than required minimum";
+        Class [] groups() default {};
+        Class [] payload() default {};
+        }
 * Display error messages for low inventory when adding and updating products lowers the part inventory below the minimum.
+
+          Because of Step F's constraints, I did not set up a validator here. 
+          The inventory of associated parts must remain unchanged when the "Buy Now" button is clicked.
+          After that, I would have changed the BuyPartError.html page to
+          include the validation error that the part inventory min validator function would have caused.
+        
+              The buyProduct() function would need to be modified as follows if I were to incorporate this feature:
+              public boolean buyProduct() {
+              if (this.inv >= 1 ) {
+              this.inv--;
+        
+                          for(Part part:this.getParts()){
+                              if (part.getInv() >= 1) {
+                                  part.setInv(part.getInv() - 1);
+                              } else {
+                                  return false;
+                              }
+                          }
+                  }
+
 * Display error messages when adding and updating parts if the inventory is greater than the maximum.
+
+        1. Create `PartInventoryValidator.java`
+
+        package com.example.demo.validators;
+        
+        import com.example.demo.domain.Part;
+        import org.springframework.beans.factory.annotation.Autowired;
+        import org.springframework.context.ApplicationContext;
+        
+        import javax.validation.ConstraintValidator;
+        import javax.validation.ConstraintValidatorContext;
+
+        public class PartInventoryValidator implements ConstraintValidator < ValidPartInventory, Part > {
+            @Autowired
+            private ApplicationContext context;
+        
+            public static  ApplicationContext myContext;
+        
+            @Override
+            public void initialize(ValidPartInventory constraintAnnotation) {
+                ConstraintValidator.super.initialize(constraintAnnotation);
+            }
+        
+            @Override
+            public boolean isValid(Part part, ConstraintValidatorContext constraintValidatorContext) {
+                return part.getInv() <= part.getMaximum();
+            }
+        }
+
+
+        2.  Create `ValidPartInventory.java`
+
+        package com.example.demo.validators;
+        
+        import javax.validation.Constraint;
+        import javax.validation.Payload;
+        import java.lang.annotation.ElementType;
+        import java.lang.annotation.Retention;
+        import java.lang.annotation.RetentionPolicy;
+        import java.lang.annotation.Target;
+        
+        @Constraint(validatedBy = {PartInventoryValidator.class})
+        @Target({ElementType.TYPE})
+        @Retention(RetentionPolicy.RUNTIME)
+        public @interface ValidPartInventory {
+        String message() default "Inventory cannot exceed maximum value";
+        Class [] groups() default {};
+        Class [] payload() default {};
+        }
 
 **I.  Add at least two unit tests for the maximum and minimum fields to the PartTest class in the test package.**
 
