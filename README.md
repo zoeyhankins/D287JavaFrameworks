@@ -420,8 +420,30 @@ _Note: Make sure the sample inventory is added only when both the part and produ
 
 **I.  Add at least two unit tests for the maximum and minimum fields to the PartTest class in the test package.**
 
+        1. Insert into `PartTest.java`
+
+        *Lines 159-176
+
+        @Test
+        void getMinimum() {
+            int minimum=5;
+            partIn.setMinimum(minimum);
+            assertEquals(minimum, partIn.getMinimum());
+            partOut.setMinimum(minimum);
+            assertEquals(minimum, partOut.getMinimum());
+        }
+    
+        @Test
+        void getMaximum() {
+            int maximum=5;
+            partIn.setMaximum(maximum);
+            assertEquals(maximum, partIn.getMaximum());
+            partOut.setMaximum(maximum);
+            assertEquals(maximum, partOut.getMaximum());
+        }
 
 **J.  Remove the class files for any unused validators in order to clean your code.**
 
+        1. Deleted only `DeletePartValidator` as it was not being used.
 
 **K.  Demonstrate professional communication in the content and presentation of your submission.**
