@@ -1,5 +1,7 @@
 package com.example.demo.validators;
 
+import com.example.demo.validators.MaximumValidator;
+
 import javax.validation.Constraint;
 import javax.validation.Payload;
 import java.lang.annotation.ElementType;
@@ -7,11 +9,11 @@ import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 
-@Constraint(validatedBy = {PartInventoryValidator.class})
+@Constraint(validatedBy = {MaximumValidator.class})
 @Target({ElementType.TYPE})
 @Retention(RetentionPolicy.RUNTIME)
-public @interface ValidPartInventory {
+public @interface ValidMaximum {
     String message() default "Inventory cannot exceed maximum value";
-    Class [] groups() default {};
-    Class [] payload() default {};
+    Class<?> [] groups() default {};
+    Class<? extends Payload> [] payload() default {};
 }
