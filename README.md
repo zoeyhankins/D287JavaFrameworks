@@ -82,26 +82,36 @@ _Note: Make sure the sample inventory is added only when both the part and produ
                 printCircuitBoard.setName("Print Circuit Board");
                 printCircuitBoard.setPrice(14.99);
                 printCircuitBoard.setInv(10);
+                printCircuitBoard.setMinimum(0);
+                printCircuitBoard.setMaximum(100);
     
                 InhousePart keys=new InhousePart();
                 keys.setName("Key Caps");
                 keys.setPrice(19.99);
                 keys.setInv(10);
+                keys.setMinimum(0);
+                keys.setMaximum(100);
     
                 InhousePart keySwitch=new InhousePart();
                 keySwitch.setName("Key Switches");
                 keySwitch.setPrice(19.99);
                 keySwitch.setInv(10);
+                keySwitch.setMinimum(0);
+                keySwitch.setMaximum(100);
     
                 InhousePart softwareCable=new InhousePart();
                 softwareCable.setName("Keyboard Cable");
                 softwareCable.setPrice(34.99);
                 softwareCable.setInv(10);
+                softwareCable.setMinimum(0);
+                softwareCable.setMaximum(100);
     
                 InhousePart frame=new InhousePart();
                 frame.setName("Keyboard Frame");
                 frame.setPrice(39.99);
                 frame.setInv(10);
+                frame.setMinimum(0);
+                frame.setMaximum(100);
     
                 partRepository.save(printCircuitBoard);
                 partRepository.save(keys);
@@ -206,7 +216,7 @@ _Note: Make sure the sample inventory is added only when both the part and produ
         
         1. Changes to 'mainscreen.html'
         
-            *Lines 42 & 43
+            *Lines 41 & 42
 
             <th>Maximum</th>
             <th>Minimum</th>
@@ -216,42 +226,57 @@ _Note: Make sure the sample inventory is added only when both the part and produ
             <td th:text="${tempPart.maximum}">1</td>
             <td th:text="${tempPart.minimum}">1</td>
 
-* Modify the sample inventory to include the maximum and minimum fields.
+  * Modify the sample inventory to include the maximum and minimum fields.
 
-      2. Changes to `Part.java`
+        2. Changes to `Part.java`
     
-          *Lines 37-39
+            *Lines 40-42
 
-          @Min (value = 0, message = "Minimum inventory must be > 0")
-          int maximum;
-          int minimum;           
-        
-          *Lines 110-115
-
-          public void setMaximum(int maximum) { this.maximum = maximum; }
-          public int getMaximum() { return this.maximum; }
-                        
-          public void setMinimum(int minimum) { this.minimum = minimum; }
-          public int getMinimum() { return this.minimum; }
-
-      3. Insert into `InhousePart.java` & `OutsourcedPart.java`
+                @Min(value = 0, message = "Minimum inventory value must be positive")
+                int minInv;
             
-          *Lines 18 & 19
+                @Min(value = 0, message = "Maximum inventory must be positive")
+                @Max(value = 100, message = "Maximum inventory value must fall within set maximum")
+                int maxInv;
 
-          this.maximum = 100;
-          this.minimum = 0;
+            *Lines 57 & 58
+
+              this.minimum = 0;
+              this.maximum = 0;
+        
+            *Lines 101-105
+
+                public void setMinimum(int minimum) { this.minimum = minimum; }
+                public int getMinimum() { return minimum; }
+            
+                public void setMaximum(int maximum) { this.maximum = maximum; }
+                public int getMaximum() { return maximum; }
+
+        3. Insert into `InhousePart.java` & `OutsourcedPart.java`
+            
+            *Lines 18 & 19
+
+            this.maximum = 100;
+            this.minimum = 0;
+
+        4. Insert into `BootStrapData.java`
+            
+            I added this to every part in the part repository.
+            
+            [*].setMinimum(0);
+            [*].setMaximum(100);
 
 * Add to the InhousePartForm and OutsourcedPartForm forms additional text inputs for the inventory so the user can set the maximum and minimum values.
 
         4. Insert into `InhousePartForm.html`
         
-        *Lines 24-29 for `Inhouse` & Lines 25-30 for `Outsourced`
+        *Lines 24-28 for `Inhouse` & Lines 25-30 for `Outsourced`
 
         <p><input type="text" th:field="*{minimum}" placeholder="Minimum" class="form-control mb-4 col-4"/></p>
-        <p th:if="${#fields.hasErrors('inv')}" th:errors="*{inv}">Inventory Error</p>
+        <p th:if="${#fields.hasErrors('minimum')}" th:errors="*{minimum}">Inventory Error</p>
                 
         <p><input type="text" th:field="*{maximum}" placeholder="Maximum" class="form-control mb-4 col-4"/></p>
-        <p th:if="${#fields.hasErrors('inv')}" th:errors="*{inv}">Inventory Error</p>
+        <p th:if="${#fields.hasErrors('maximum')}" th:errors="*{maximum}">Inventory Error</p>
 
 * Rename the file the persistent storage is saved to.
 
@@ -268,24 +293,24 @@ _Note: Make sure the sample inventory is added only when both the part and produ
 
       1. Insert into `Part.java`
 
-      *Lines 110-116
+      *Lines 128-135
 
-      public void validateLimits() {
-          if (this.inv < this.minimum) {
-              this.inv = this.minimum;
-          } else if (this.inv > this.maximum ) {
-              this.inv = this.maximum;
+          public void validateLimits() {
+              if (this.inv < this.minimum) {
+                  throw new RuntimeException("This value falls below required minimum.");
+              }
+              else if (this.inv > this.maximum) {
+                  throw new RuntimeException("This value exceeds the allowed maximum.");
+              }
           }
-      }
 
-      2. Insert into `InHousePartServiceImpl.java` & `OutsourcedPartServiceImpl.java`
+      2. Insert into `InHousePartServiceImpl.java`, `OutsourcedPartServiceImpl.java` & `PartServiceImpl.java`
 
-      *Line 55 `InHouse` & Line 53 `Outsourced`
-        
-      save() {
-          ...
-          thePart.validateLimits();
-      }
+          @Override
+          public void save(* thePart) {
+              thePart.validateLimits();
+              partRepository.save(thePart);
+          }
 
 **H.  Add validation for between or at the maximum and minimum fields. The validation must include the following:**
 

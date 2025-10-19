@@ -79,26 +79,36 @@ public class BootStrapData implements CommandLineRunner {
             printCircuitBoard.setName("Print Circuit Board");
             printCircuitBoard.setPrice(14.99);
             printCircuitBoard.setInv(10);
+            printCircuitBoard.setMinimum(0);
+            printCircuitBoard.setMaximum(100);
 
             InhousePart keys=new InhousePart();
             keys.setName("Key Caps");
             keys.setPrice(19.99);
             keys.setInv(10);
+            keys.setMinimum(0);
+            keys.setMaximum(100);
 
             InhousePart keySwitch=new InhousePart();
             keySwitch.setName("Key Switches");
             keySwitch.setPrice(19.99);
             keySwitch.setInv(10);
+            keySwitch.setMinimum(0);
+            keySwitch.setMaximum(100);
 
             InhousePart softwareCable=new InhousePart();
             softwareCable.setName("Keyboard Cable");
             softwareCable.setPrice(34.99);
             softwareCable.setInv(10);
+            softwareCable.setMinimum(0);
+            softwareCable.setMaximum(100);
 
             InhousePart frame=new InhousePart();
             frame.setName("Keyboard Frame");
             frame.setPrice(39.99);
             frame.setInv(10);
+            frame.setMinimum(0);
+            frame.setMaximum(100);
 
             partRepository.save(printCircuitBoard);
             partRepository.save(keys);
