@@ -396,8 +396,6 @@ _Note: Make sure the sample inventory is added only when both the part and produ
                   }
               }
 
-        5. Insert into `Part.java` to apply validator classes
-
 
 * Display error messages when adding and updating parts if the inventory is greater than the maximum.
 
