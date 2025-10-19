@@ -3,7 +3,6 @@ package com.example.demo.domain;
 import com.example.demo.validators.ValidDeletePart;
 import com.example.demo.validators.ValidMaximum;
 import com.example.demo.validators.ValidMinimum;
-import com.example.demo.validators.ValidEnufParts;
 
 import javax.persistence.*;
 import javax.validation.constraints.Max;
@@ -25,7 +24,6 @@ import java.util.Set;
 @Table(name="Parts")
 @ValidMinimum
 @ValidMaximum
-@ValidEnufParts
 
 public abstract class Part implements Serializable {
     @Id
