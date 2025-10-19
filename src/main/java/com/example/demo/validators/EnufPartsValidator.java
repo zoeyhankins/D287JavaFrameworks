@@ -6,7 +6,7 @@ import com.example.demo.service.ProductService;
 import com.example.demo.service.ProductServiceImpl;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.ApplicationContext;
-import com.example.demo.validators.ValidEnufParts;
+
 import javax.validation.ConstraintValidator;
 import javax.validation.ConstraintValidatorContext;
 
@@ -27,20 +27,18 @@ public class EnufPartsValidator implements ConstraintValidator<ValidEnufParts, P
 
     @Override
     public boolean isValid(Product product, ConstraintValidatorContext constraintValidatorContext) {
-        if (context == null) return true;
-        if (context != null) myContext = context;
+        if(context==null) return true;
+        if(context!=null)myContext=context;
         ProductService repo = myContext.getBean(ProductServiceImpl.class);
         if (product.getId() != 0) {
             Product myProduct = repo.findById((int) product.getId());
             for (Part p : myProduct.getParts()) {
-                if (p.getInv() < (product.getInv() - myProduct.getInv())) {
-                    constraintValidatorContext.disableDefaultConstraintViolation();
-                    constraintValidatorContext.buildConstraintViolationWithTemplate("Insufficient inventory for part: " + p.getName()).addConstraintViolation();
-                    return false;
-                }
+                if (p.getInv()<(product.getInv()-myProduct.getInv()))return false;
             }
             return true;
         }
-        return false;
+        else{
+            return true;
+        }
     }
 }

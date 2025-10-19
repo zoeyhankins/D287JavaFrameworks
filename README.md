@@ -372,31 +372,6 @@ _Note: Make sure the sample inventory is added only when both the part and produ
             @ValidMinimum
 
 
-        4. Modify `EnoufPartsValidator.java` to add validation logic.
-
-            *Lines 36 - 44
-
-              @Override
-              public boolean isValid(Product product, ConstraintValidatorContext constraintValidatorContext) {
-                  if (context == null) return true;
-                  if (context != null) myContext = context;
-                  ProductService repo = myContext.getBean(ProductServiceImpl.class);
-                  if (product.getId() != 0) {
-                      Product myProduct = repo.findById((int) product.getId());
-                      for (Part p : myProduct.getParts()) {
-                          if (p.getInv() < (product.getInv() - myProduct.getInv())) {
-                              constraintValidatorContext.disableDefaultConstraintViolation();
-                              constraintValidatorContext.buildConstraintViolationWithTemplate("Insufficient inventory for part: " + p.getName()).addConstraintViolation();
-                              return false;
-                              }
-                          }
-                          return true;
-                      }
-                      return false;
-                  }
-              }
-
-
 * Display error messages when adding and updating parts if the inventory is greater than the maximum.
 
         1. Create `MaximumValidator.java`

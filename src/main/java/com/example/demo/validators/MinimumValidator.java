@@ -19,6 +19,6 @@ public class MinimumValidator implements ConstraintValidator < ValidMinimum, Par
 
     @Override
     public boolean isValid(Part part, ConstraintValidatorContext constraintValidatorContext) {
-        return part.getInv() > part.getMinimum();
+        return part.getInv() >= part.getMinimum();
     }
 }
